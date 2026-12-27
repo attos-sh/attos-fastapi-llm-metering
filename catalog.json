@@ -1,0 +1,79 @@
+{
+  "default_currency": "USD",
+  "default_plan_id": "team_free",
+  "features": [
+    { "id": "seats", "kind": "metered", "consumable": false },
+    { "id": "workspace_credits", "kind": "metered", "consumable": true },
+    { "id": "audit_logs", "kind": "boolean" }
+  ],
+  "plans": [
+    {
+      "id": "team_free",
+      "auto_enable": true,
+      "set_as_org_default": true,
+      "currency": "USD",
+      "base_price": "0",
+      "price_interval": "month",
+      "price_interval_count": 1,
+      "items": [
+        {
+          "feature_id": "seats",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "3",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "workspace_credits",
+          "pricing": "free_included",
+          "pooled": true,
+          "included": "1000",
+          "reset_interval": "month",
+          "reset_interval_count": 1
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "currency": "USD",
+      "base_price": "49",
+      "price_interval": "month",
+      "price_interval_count": 1,
+      "free_trial": {
+        "duration_length": 14,
+        "duration_type": "day",
+        "card_required": false,
+        "on_end": "revert"
+      },
+      "items": [
+        {
+          "feature_id": "audit_logs",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "0",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "seats",
+          "pricing": "prepaid",
+          "pooled": false,
+          "included": "5",
+          "billing_units": "1",
+          "unit_price": "15",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "workspace_credits",
+          "pricing": "free_included",
+          "pooled": true,
+          "included": "25000",
+          "reset_interval": "month",
+          "reset_interval_count": 1
+        }
+      ]
+    }
+  ]
+}
