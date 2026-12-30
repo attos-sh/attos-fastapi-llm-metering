@@ -1,10 +1,10 @@
 [project]
 name = "attos-fastapi-llm-metering"
-version = "0.2.0"
+version = "0.3.0"
 description = "FastAPI starter for pooled B2B seat credits, LLM token metering, and spend caps with Attos"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn>=0.32.0",
-    "attos-sdk>=0.2.0",
+    "attos-sdk>=0.3.0",
 ]
