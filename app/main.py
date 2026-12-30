@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import time
 from functools import lru_cache
 from typing import Any
 
@@ -72,13 +73,22 @@ def generate(req: GenerateRequest) -> dict[str, Any]:
 
 
 @app.get("/v1/seats/{seat_id}/usage")
-def seat_usage(customer_id: str, seat_id: str) -> Any:
+def seat_usage(
+    customer_id: str,
+    seat_id: str,
+    from_ms: int | None = None,
+    to_ms: int | None = None,
+) -> Any:
     client = get_client()
+    resolved_to = to_ms if to_ms is not None else int(time.time() * 1000)
+    resolved_from = from_ms if from_ms is not None else resolved_to - 86_400_000
     return client.query_usage(
         {
             "customer_id": customer_id,
             "entity_id": seat_id,
             "feature_id": "workspace_credits",
+            "from_ms": resolved_from,
+            "to_ms": resolved_to,
         }
     )
 

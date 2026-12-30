@@ -27,6 +27,8 @@ attos push --config catalog.json --gateway-url https://api.attos.sh --apply
 - `GET /v1/seats/{seat_id}/usage`: queries usage filtered by customer and seat entity ID.
 - `POST /v1/controls`: configures daily `usage_limits` via `set_billing_controls`.
 
+For 3-line LLM and agent step holds (`v0.2.0`), use `meter_llm_call` / `metered_agent_step` from `attos.ai`.
+
 ## 3. Run unit tests
 
 ```sh
