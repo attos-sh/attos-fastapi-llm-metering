@@ -6,5 +6,5 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn>=0.32.0",
-    "attos-sdk>=0.3.0",
+    "attos-sdk>=0.4.0",
 ]
